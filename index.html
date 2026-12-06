@@ -116,6 +116,25 @@ footer{display:flex;flex-direction:column;align-items:center;gap:14px}
 footer .lg{width:72px;height:72px;border-radius:16px}
 footer .logo .t{font-size:30px}footer .logo .s{font-size:34px}
 .logo .fb{width:150px;height:42px;border-radius:0;box-shadow:none}footer .logo .fb{width:220px;height:62px}
+.lock{opacity:.35;padding:8px;border-radius:50%;line-height:0;transition:.3s}.lock:hover{opacity:1;color:var(--acc)}
+.adm{position:fixed;inset:0;z-index:150;background:#080808;overflow:auto;padding:clamp(16px,4vw,48px)}
+.adm h2{font-size:clamp(26px,4vw,38px)}
+.ah{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.ab{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{padding:9px 18px;border-radius:999px;border:1px solid var(--line);font-size:14px;background:var(--card);transition:.25s}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#000;font-weight:700}.btn.p:hover{background:var(--acc2);color:#000}
+.pr{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px}
+@media(max-width:700px){.pr{grid-template-columns:56px 1fr}.pr .ab{grid-column:1/-1}}
+.pr img{width:56px;height:70px;object-fit:cover;border-radius:8px}.pr small{display:block;color:var(--mute)}
+.fm{display:grid;gap:16px;max-width:720px}.fm label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.fm input,.fm select,.fm textarea,.pin input{background:var(--card);border:1px solid var(--line);color:#fff;border-radius:10px;padding:11px 14px;font:inherit;cursor:text}
+.fm input:focus,.fm select:focus,.fm textarea:focus,.pin input:focus{outline:0;border-color:var(--acc)}
+.gal{display:flex;flex-wrap:wrap;gap:10px}.gt{width:96px}.gt img{width:96px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}
+.gt div{display:flex;justify-content:space-between;margin-top:4px}.gt button{width:28px;height:26px;border:1px solid var(--line);border-radius:6px;font-size:12px}.gt button:hover{border-color:var(--acc);color:var(--acc)}
+.pin{max-width:340px;margin:18vh auto 0;display:grid;gap:12px;text-align:center}
+.note{color:var(--mute);font-size:13px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--acc);color:#000;font-weight:700;padding:10px 22px;border-radius:999px;z-index:300}
 </style>
 </head>
 <body>
@@ -170,7 +189,7 @@ footer .logo .t{font-size:30px}footer .logo .s{font-size:34px}
   </div>
 </section>
 </main>
-<footer><a class="logo" href="#" data-go="work" aria-label="SINADA Design"><img class="lg" src="logo.png" alt="" width="72" height="72"><span class="t">SINADA</span><span class="s">Design</span></a><span>© 2026 SINADA Design — سنادة</span></footer>
+<footer><a class="logo" href="#" data-go="work" aria-label="SINADA Design"><img class="lg" src="logo.png" alt="" width="72" height="72"><span class="t">SINADA</span><span class="s">Design</span></a><span>© 2026 SINADA Design — سنادة</span><button class="lock" id="lockBtn" aria-label="Admin login"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button></footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Project showcase">
   <button class="close" id="close">ESC / Close ✕</button>
@@ -179,18 +198,18 @@ footer .logo .t{font-size:30px}footer .logo .s{font-size:34px}
   <div class="ctrl"><button id="prev" aria-label="Previous">←</button><span class="count" id="count">01 / 06</span><button id="next" aria-label="Next">→</button></div>
 </div>
 
+<script id="sd-data" type="application/json">{"pin": "1234", "projects": [{"id": "p0", "n": "LUNA Flowers Shop", "ar": "لونا", "c": "brand", "col": "#E8A0BF", "bg": "#1a1015", "s": "A florist who wanted softness without losing authority. A crescent mark, blush palette and a calligraphic wordmark carry across boxes, ribbons and cards.", "cover": "", "imgs": []}, {"id": "p1", "n": "FAKHEEM Luxury Menswear", "ar": "فخيم", "c": "logo", "col": "#C9A961", "bg": "#120f08", "s": "A monogram tailored like a suit: sharp, symmetrical and gold-foiled. Built for labels, garment bags and a tall Arabic wordmark.", "cover": "", "imgs": []}, {"id": "p2", "n": "IRON GYM", "ar": "آيرون", "c": "social", "col": "#D16002", "bg": "#140a05", "s": "A loud, high-contrast kit for a gym launch: story templates, class schedules and progress posts that members can edit in minutes.", "cover": "", "imgs": []}, {"id": "p3", "n": "Al-Fajr Food Imports", "ar": "الفجر", "c": "pack", "col": "#7FB77E", "bg": "#0b130b", "s": "Packaging for imported staples. A sunrise motif and clear bilingual labelling help each product read fast on a crowded shelf.", "cover": "", "imgs": []}, {"id": "p4", "n": "Kufi Letterform Study", "ar": "خط", "c": "type", "col": "#9AA7FF", "bg": "#0c0d16", "s": "A custom display Arabic and Latin pairing, drawn on a shared grid so both scripts sit on one baseline.", "cover": "", "imgs": []}, {"id": "p5", "n": "Nile Coffee Roasters", "ar": "النيل", "c": "brand", "col": "#C98B5A", "bg": "#150e08", "s": "A roastery identity: river-line patterns, kraft tones and a stamp-style logo for bags, cups and menus.", "cover": "", "imgs": []}]}</script>
+<div id="admRoot"></div>
 <script>
+const SRC="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let DATA=JSON.parse(document.getElementById("sd-data").textContent);
+try{const d=JSON.parse(localStorage.getItem("sd-draft"));if(d&&d.projects)DATA=d}catch(e){}
 const CATS=[["all","All Projects",""],["brand","Brand Identity","براندنق"],["logo","Logo Design","لوقو"],["pack","Packaging & Mockups","موكب اب"],["social","Social Media Kits","سوشيال ميديا"],["type","Typography","تايبوغرافي"]];
-const P=[
- {n:"LUNA Flowers Shop",ar:"لونا",c:"brand",col:"#E8A0BF",bg:"#1a1015",s:"A florist who wanted softness without losing authority. A crescent mark, blush palette and a calligraphic wordmark carry across boxes, ribbons and cards."},
- {n:"FAKHEEM Luxury Menswear",ar:"فخيم",c:"logo",col:"#C9A961",bg:"#120f08",s:"A monogram tailored like a suit: sharp, symmetrical and gold-foiled. Built for labels, garment bags and a tall Arabic wordmark."},
- {n:"IRON GYM",ar:"آيرون",c:"social",col:"#D16002",bg:"#140a05",s:"A loud, high-contrast kit for a gym launch: story templates, class schedules and progress posts that members can edit in minutes."},
- {n:"Al-Fajr Food Imports",ar:"الفجر",c:"pack",col:"#7FB77E",bg:"#0b130b",s:"Packaging for imported staples. A sunrise motif and clear bilingual labelling help each product read fast on a crowded shelf."},
- {n:"Kufi Letterform Study",ar:"خط",c:"type",col:"#9AA7FF",bg:"#0c0d16",s:"A custom display Arabic and Latin pairing, drawn on a shared grid so both scripts sit on one baseline."},
- {n:"Nile Coffee Roasters",ar:"النيل",c:"brand",col:"#C98B5A",bg:"#150e08",s:"A roastery identity: river-line patterns, kraft tones and a stamp-style logo for bags, cups and menus."}
-];
 const kinds=["logo","card","pack","social","type","pattern"];
-function svg(p,k,i){
+const catName=c=>(CATS.find(x=>x[0]==c)||CATS[1])[1];
+const thumb=(p,i)=>p.cover||(p.imgs&&p.imgs[0])||svg(p,kinds[i%6],i);
+function svg(p,k,i){p={...p,n:esc(p.n),ar:esc(p.ar||"")};
  const t=p.n.split(" ")[0],a=p.col,b=p.bg;let m="";
  const T=(x,y,s,txt,w=800,f="Anton",fill=a,ex="")=>`<text x="${x}" y="${y}" font-family="${f},Cairo,sans-serif" font-size="${s}" font-weight="${w}" fill="${fill}" text-anchor="middle" ${ex}>${txt}</text>`;
  if(k=="logo")m=`<circle cx="200" cy="230" r="90" fill="none" stroke="${a}" stroke-width="3"/><circle cx="235" cy="205" r="90" fill="${b}"/>`+T(200,400,44,t)+T(200,440,30,p.ar,700,"Cairo","#fff");
@@ -211,15 +230,16 @@ CATS.forEach((c,i)=>{const b=document.createElement("button");b.className="f"+(i
 function movePill(){const a=$(".f.act");if(a){pill.style.left=a.offsetLeft+"px";pill.style.width=a.offsetWidth+"px"}}
 fl.addEventListener("click",e=>{const b=e.target.closest(".f");if(!b)return;$$(".f").forEach(x=>x.classList.toggle("act",x==b));movePill();$$(".card").forEach(c=>c.classList.toggle("hid",b.dataset.c!="all"&&c.dataset.c!=b.dataset.c))});
 addEventListener("resize",movePill);addEventListener("load",movePill);document.fonts&&document.fonts.ready.then(movePill);
-const cards=$("#cards");
-P.forEach((p,i)=>{const b=document.createElement("button");b.className="card";b.dataset.c=p.c;b.setAttribute("aria-label","Open "+p.n);
- b.innerHTML=`<img src="${svg(p,kinds[i%6],i)}" alt="${p.n}"><span class="badge">Open Showcase ↗</span><div class="meta"><h3>${p.n}</h3><span>${CATS.find(c=>c[0]==p.c)[1]} · ${p.ar}</span></div>`;
- b.addEventListener("click",()=>openM(i));cards.appendChild(b)});
-// 3D tilt with lerp
-const tilts=new Map();
-$$(".card").forEach(c=>{const s={rx:0,ry:0,tx:0,ty:0,sc:1,ts:1};tilts.set(c,s);
- c.addEventListener("mousemove",e=>{const r=c.getBoundingClientRect();s.ry=((e.clientX-r.left)/r.width-.5)*16;s.rx=-((e.clientY-r.top)/r.height-.5)*16;s.ts=1.04});
- c.addEventListener("mouseleave",()=>{s.ry=s.rx=0;s.ts=1})});
+const cards=$("#cards"),tilts=new Map();
+function renderCards(){cards.innerHTML="";tilts.clear();const fa=$(".f.act"),af=fa?fa.dataset.c:"all";
+ DATA.projects.forEach((p,i)=>{const b=document.createElement("button");b.className="card"+(af!="all"&&p.c!=af?" hid":"");b.dataset.c=p.c;b.setAttribute("aria-label","Open "+p.n);
+  b.innerHTML=`<img src="${thumb(p,i)}" alt="${esc(p.n)}"><span class="badge">Open Showcase ↗</span><div class="meta"><h3>${esc(p.n)}</h3><span>${catName(p.c)}${p.ar?" · "+esc(p.ar):""}</span></div>`;
+  b.addEventListener("click",()=>openM(i));
+  const s={rx:0,ry:0,tx:0,ty:0,sc:1,ts:1};tilts.set(b,s);
+  b.addEventListener("mousemove",e=>{const r=b.getBoundingClientRect();s.ry=((e.clientX-r.left)/r.width-.5)*16;s.rx=-((e.clientY-r.top)/r.height-.5)*16;s.ts=1.04});
+  b.addEventListener("mouseleave",()=>{s.ry=s.rx=0;s.ts=1});cards.appendChild(b)});
+ if(!DATA.projects.length)cards.innerHTML='<p style="color:var(--mute)">Projects coming soon.</p>'}
+renderCards();
 function tiltLoop(){tilts.forEach((s,c)=>{s.tx+=(s.rx-s.tx)*.12;s.ty+=(s.ry-s.ty)*.12;s.sc+=(s.ts-s.sc)*.12;
  if(Math.abs(s.tx)+Math.abs(s.ty)+Math.abs(s.sc-1)>.001||c.style.transform)c.style.transform=`scale(${s.sc.toFixed(3)}) rotateX(${s.tx.toFixed(2)}deg) rotateY(${s.ty.toFixed(2)}deg)`});requestAnimationFrame(tiltLoop)}
 tiltLoop();
@@ -229,16 +249,16 @@ addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY});
 (function l(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(l)})();
 document.addEventListener("mouseover",e=>cur.classList.toggle("on",!!e.target.closest("a,button")));
 const FB='<svg class="lg fb" viewBox="0 0 200 56" aria-hidden="true"><text x="0" y="40" font-family="Anton,sans-serif" font-size="46" fill="#fff">S</text><path d="M24 38 L24 14 L30 4 L36 14 L36 38 Z" fill="none" stroke="#fff" stroke-width="2"/><text x="40" y="40" font-family="Anton,sans-serif" font-size="46" fill="#fff">NADA</text><path d="M0 44 L200 22" stroke="#D16002" stroke-width="3"/><text x="130" y="54" font-family="Caveat,cursive" font-size="22" fill="#D16002">Design</text></svg>';
-$$("img.lg").forEach(i=>{const f=()=>{i.parentElement.innerHTML=FB};i.addEventListener("error",f,{once:true});if(i.complete&&!i.naturalWidth)f()});
+$$("img.lg").forEach(i=>{const f=()=>{if(i.parentElement)i.parentElement.innerHTML=FB};i.addEventListener("error",f,{once:true});if(i.complete&&!i.naturalWidth)f()});
 // gallery
 const modal=$("#modal"),ring=$("#ring"),rw=$("#rw");
 let N=6,rot=0,target=0,vel=0,drag=false,lastX=0,open=false,R=500;
-function openM(i){const p=P[i];N=6;ring.innerHTML="";
- for(let k=0;k<N;k++){const d=document.createElement("div");d.className="slide";d.innerHTML=`<img alt="${p.n} ${k+1}" src="${svg(p,kinds[(i+k)%6],i+k)}">`;ring.appendChild(d)}
- $("#mTitle").textContent=p.n+" · "+p.ar;$("#mTag").textContent=CATS.find(c=>c[0]==p.c)[1];$("#mStory").textContent=p.s;
+function openM(i){const p=DATA.projects[i];const L=p.imgs&&p.imgs.length?p.imgs:(p.cover?[p.cover]:[]);N=L.length||6;ring.innerHTML="";
+ for(let k=0;k<N;k++){const d=document.createElement("div");d.className="slide";d.innerHTML=`<img alt="${esc(p.n)} ${k+1}" src="${L.length?L[k]:svg(p,kinds[(i+k)%6],i+k)}">`;ring.appendChild(d)}
+ $("#mTitle").textContent=p.n+(p.ar?" · "+p.ar:"");$("#mTag").textContent=CATS.find(c=>c[0]==p.c)[1];$("#mStory").textContent=p.s;
  modal.style.setProperty("--glow",p.col+"29");rot=target=0;vel=0;open=true;modal.classList.add("act");document.body.style.overflow="hidden";layout();loop()}
 function closeM(){open=false;modal.classList.remove("act");document.body.style.overflow=""}
-function layout(){const w=ring.offsetWidth;R=Math.max(260,(w/2)/Math.tan(Math.PI/N))*1.08;
+function layout(){const w=ring.offsetWidth;R=Math.max(260,(w/2)/Math.tan(Math.PI/Math.max(N,4)))*1.08;
  [...ring.children].forEach((s,k)=>s.style.transform=`rotateY(${k*360/N}deg) translateZ(${R}px)`)}
 addEventListener("resize",()=>open&&layout());
 function step(d){target=Math.round(target/(360/N))*(360/N)+d*(360/N)}
@@ -254,6 +274,66 @@ rw.addEventListener("pointerup",()=>{drag=false});
 rw.addEventListener("wheel",e=>{e.preventDefault();vel=Math.max(-8,Math.min(8,vel-(e.deltaY+e.deltaX)*.03))},{passive:false});
 $("#prev").onclick=()=>step(1);$("#next").onclick=()=>step(-1);$("#close").onclick=closeM;
 addEventListener("keydown",e=>{if(!open)return;if(e.key=="Escape")closeM();if(e.key=="ArrowLeft")step(1);if(e.key=="ArrowRight")step(-1)});
+// ===== Admin panel =====
+const root=document.getElementById("admRoot");let adm=false,unlocked=false,w=null;
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3600)}
+function persist(){try{localStorage.setItem("sd-draft",JSON.stringify(DATA))}catch(e){toast("Too big to keep as a draft. Export now.")}}
+function closeAdm(){root.innerHTML="";adm=false;w=null;document.body.style.overflow=open?"hidden":""}
+function openAdm(){adm=true;document.body.style.overflow="hidden";unlocked?panel():pinGate()}
+function pinGate(){root.innerHTML=`<div class="adm"><form class="pin" id="pf"><h2>Admin</h2><input id="pi" type="password" autocomplete="off" aria-label="PIN" placeholder="Enter PIN"><button class="btn p">Unlock</button><button type="button" class="btn" id="px">Cancel</button><p class="note" id="pe"></p></form></div>`;
+ $("#pi").focus();$("#px").onclick=closeAdm;
+ $("#pf").onsubmit=e=>{e.preventDefault();if($("#pi").value===String(DATA.pin)){unlocked=true;panel()}else{$("#pe").textContent="Wrong PIN. Try again.";$("#pi").value=""}}}
+function compress(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
+ im.onload=()=>{const s=Math.min(1,1200/im.width),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+  c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  let d=c.toDataURL("image/webp",.82);if(d.indexOf("data:image/webp")!==0)d=c.toDataURL("image/jpeg",.85);res(d)};
+ im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
+function panel(){w=null;const L=DATA.projects;
+ root.innerHTML=`<div class="adm"><div class="ah"><h2>Admin Panel</h2><div class="ab"><button class="btn p" id="aA">+ Add New Project</button><button class="btn" id="aS">Settings</button><button class="btn p" id="aE">Save &amp; Export index.html</button><button class="btn" id="aC">Close</button></div></div>
+ <p class="note" style="margin-bottom:18px">${L.length} projects, about ${(JSON.stringify(DATA).length/1048576).toFixed(1)} MB of data. Changes stay in this browser until you export and replace index.html on GitHub.</p>
+ <div id="pl">${L.map((p,i)=>`<div class="pr"><img src="${thumb(p,i)}" alt=""><div><b>${esc(p.n)}</b><small>${catName(p.c)}, ${(p.imgs||[]).length} gallery images</small></div><div class="ab"><button class="btn" data-a="up" data-i="${i}" aria-label="Move up">↑</button><button class="btn" data-a="dn" data-i="${i}" aria-label="Move down">↓</button><button class="btn" data-a="ed" data-i="${i}">Edit</button><button class="btn" data-a="rm" data-i="${i}">Delete</button></div></div>`).join("")||'<p class="note">No projects yet. Add your first one.</p>'}</div></div>`;
+ $("#aA").onclick=()=>editor(null);$("#aS").onclick=settings;$("#aE").onclick=exportHtml;$("#aC").onclick=closeAdm;
+ $("#pl").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i,a=b.dataset.a;
+  if(a=="ed")return editor(i);
+  if(a=="rm"){if(!confirm('Delete "'+L[i].n+'"?'))return;L.splice(i,1)}
+  else{const j=a=="up"?i-1:i+1;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]]}
+  persist();renderCards();panel()}}
+function editor(i){const p=i==null?{n:"",ar:"",c:"brand",s:"",cover:"",imgs:[],col:"#D16002",bg:"#140a05"}:DATA.projects[i];w={...p,imgs:[...(p.imgs||[])]};
+ root.innerHTML=`<div class="adm"><div class="ah"><h2>${i==null?"New project":"Edit project"}</h2></div><form class="fm" id="ef">
+ <label>Title<input id="eN" required maxlength="60" value="${esc(w.n)}"></label>
+ <label>Arabic name (optional)<input id="eA" dir="rtl" maxlength="40" value="${esc(w.ar)}"></label>
+ <label>Category<select id="eC">${CATS.slice(1).map(c=>`<option value="${c[0]}"${c[0]==w.c?" selected":""}>${c[1]}</option>`).join("")}</select></label>
+ <label>Description<textarea id="eS" rows="4" maxlength="400">${esc(w.s)}</textarea></label>
+ <label>Cover image<input id="eV" type="file" accept="image/*"></label><div class="gal" id="cp"></div>
+ <label>Gallery images for the 3D ring (select several)<input id="eG" type="file" accept="image/*" multiple></label><div class="gal" id="gp"></div>
+ <p class="note" id="es">Images are resized to 1200px wide and converted to WebP or JPEG automatically.</p>
+ <div class="ab"><button class="btn p">Save project</button><button type="button" class="btn" id="ex">Cancel</button></div></form></div>`;
+ const draw=()=>{$("#cp").innerHTML=w.cover?`<div class="gt"><img src="${w.cover}" alt=""><div><span></span><button type="button" data-a="cv" aria-label="Remove cover">×</button></div></div>`:"";
+  $("#gp").innerHTML=w.imgs.map((s,k)=>`<div class="gt"><img src="${s}" alt=""><div><button type="button" data-a="l" data-k="${k}" aria-label="Move left">←</button><button type="button" data-a="x" data-k="${k}" aria-label="Remove">×</button><button type="button" data-a="r" data-k="${k}" aria-label="Move right">→</button></div></div>`).join("")};
+ draw();const st=$("#es");
+ $("#eV").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{w.cover=await compress(f);draw()}catch(x){st.textContent="Could not read that image."}e.target.value=""};
+ $("#eG").onchange=async e=>{const fs=[...e.target.files];for(let k=0;k<fs.length;k++){st.textContent="Processing "+(k+1)+" of "+fs.length+"...";try{w.imgs.push(await compress(fs[k]))}catch(x){}}
+  st.textContent="Done. "+w.imgs.length+" gallery images.";e.target.value="";draw()};
+ $("#cp").onclick=e=>{if(e.target.closest("[data-a=cv]")){w.cover="";draw()}};
+ $("#gp").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.k,a=b.dataset.a;
+  if(a=="x")w.imgs.splice(k,1);else{const j=a=="l"?k-1:k+1;if(j<0||j>=w.imgs.length)return;[w.imgs[k],w.imgs[j]]=[w.imgs[j],w.imgs[k]]}draw()};
+ $("#ex").onclick=panel;
+ $("#ef").onsubmit=e=>{e.preventDefault();w.n=$("#eN").value.trim();w.ar=$("#eA").value.trim();w.c=$("#eC").value;w.s=$("#eS").value.trim();
+  if(i==null)DATA.projects.push(w);else DATA.projects[i]=w;persist();renderCards();toast("Project saved");panel()}}
+function settings(){root.innerHTML=`<div class="adm"><div class="ah"><h2>Settings</h2></div><form class="fm" id="sf"><label>New PIN (4 characters or more)<input id="sp" type="password" minlength="4" autocomplete="new-password"></label>
+ <p class="note">The PIN is saved inside index.html. It keeps casual visitors out, but anyone who reads the page source can find it, so do not reuse a real password.</p>
+ <div class="ab"><button class="btn p">Change PIN</button><button type="button" class="btn" id="sx">Back</button><button type="button" class="btn" id="sd">Discard unsaved changes</button></div></form></div>`;
+ $("#sx").onclick=panel;
+ $("#sd").onclick=()=>{if(confirm("Discard everything you changed since the last export?")){try{localStorage.removeItem("sd-draft")}catch(e){}location.reload()}};
+ $("#sf").onsubmit=e=>{e.preventDefault();const v=$("#sp").value;if(v.length<4)return toast("PIN needs at least 4 characters");DATA.pin=v;persist();toast("PIN changed. Export to keep it.");panel()}}
+function exportHtml(){const json=JSON.stringify(DATA).replace(/</g,"\\u003c");
+ const out=SRC.replace(/(<script id="sd-data" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out],{type:"text/html"}));a.download="index.html";document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);try{localStorage.removeItem("sd-draft")}catch(e){}
+ toast("Exported. Replace index.html on GitHub and keep logo.png beside it.")}
+$("#lockBtn").onclick=openAdm;
+addEventListener("keydown",e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()=="a"){e.preventDefault();adm?closeAdm():openAdm()}
+ else if(e.key=="Escape"&&adm&&!w)closeAdm()});
 </script>
 </body>
 </html>
