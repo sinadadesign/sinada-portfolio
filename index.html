@@ -433,6 +433,31 @@ body.intro-on .stage-in,body.intro-on .cube i{animation-play-state:paused}
  .lbn{top:50%;width:40px;height:40px}.lbn.l{left:6px}.lbn.r{right:6px}.lbc{bottom:14px}
 }
 @media(max-width:380px){#work .hero{padding-inline:14px}#work .hero .cta{font-size:12px;padding-inline:11px}.ring{width:min(82vw,340px)}.media-tab{min-width:0;padding:8px 10px;font-size:9px}}
+/* Make video uploading easy to find in Admin */
+.video-upload-button{white-space:nowrap;border-color:rgba(209,96,2,.55)}
+.video-upload-box{display:grid;gap:12px;padding:18px;border:1px solid rgba(209,96,2,.5);border-radius:14px;background:linear-gradient(145deg,rgba(209,96,2,.09),rgba(255,255,255,.02))}
+.video-upload-box h3{margin:0;color:var(--acc);font-size:20px}
+.video-upload-box>p{margin:0;color:var(--mute);font-size:13px;line-height:1.55}
+.video-file-label{color:#fff!important;font-weight:700}
+.video-file-label input[type=file]{width:100%;border-color:rgba(209,96,2,.45)}
+/* Independent archive that aggregates brand-linked videos */
+.video-nav-link{text-decoration:none}
+.video-gallery-section{padding:84px 0 50px;scroll-margin-top:96px}
+.video-gallery-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin:0 0 24px}
+.video-gallery-kicker{color:var(--acc);font:700 10px Syne,sans-serif;letter-spacing:.2em}
+.video-gallery-heading h2{font-size:clamp(36px,6vw,74px);margin:9px 0 10px}
+.video-gallery-heading p{max-width:56ch;color:var(--mute);line-height:1.65;margin:0}
+.video-gallery-jump{color:var(--acc);font-size:13px;white-space:nowrap}
+.global-video-frame{position:relative;height:clamp(560px,78vh,790px);min-height:560px;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:22px;background:radial-gradient(ellipse at 50% 44%,rgba(209,96,2,.13),transparent 55%),linear-gradient(145deg,#111,#080808 68%)}
+.global-video-frame .global-video-archive{position:absolute;inset:0}
+.global-video-empty{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);width:min(360px,calc(100% - 40px));color:#aaa;text-align:center;line-height:1.6;font-size:14px;pointer-events:none}
+.global-video-archive.has-videos .global-video-empty{display:none}
+.global-video-archive:not(.has-videos) .video-stage,.global-video-archive:not(.has-videos) .video-timeline{visibility:hidden}
+.global-video-archive:not(.has-videos) .video-caption{top:54%}
+.global-video-archive:not(.has-videos) .video-watch{opacity:.5;cursor:not-allowed}
+.global-video-archive:not(.has-videos) .video-step{opacity:.45}
+.global-video-detail{position:fixed;z-index:240}
+@media(max-width:700px){.video-gallery-section{padding:62px 0 24px}.video-gallery-heading{align-items:flex-start;flex-direction:column;gap:12px}.global-video-frame{height:clamp(560px,78vh,720px);min-height:560px;border-radius:16px}.global-video-empty{top:34%;font-size:13px}}
 </style>
 </head>
 <body>
@@ -464,6 +489,7 @@ body.intro-on .stage-in,body.intro-on .cube i{animation-play-state:paused}
   <div class="tabs" role="tablist">
     <button class="tab act" data-go="work">Portfolio</button>
     <button class="tab" data-go="about">About Me</button>
+    <a class="tab video-nav-link" href="#videoArchiveSection">Video Archive</a>
   </div>
   <div class="nr"><button class="snd" id="snd" type="button" aria-pressed="true"><span aria-hidden="true">🔊</span><span class="st"> Sound On</span></button><a class="wa" href="https://wa.me/249000000000" target="_blank" rel="noopener">WhatsApp</a></div>
 </nav>
@@ -496,6 +522,10 @@ body.intro-on .stage-in,body.intro-on .cube i{animation-play-state:paused}
     </div>
     <p class="empty" id="empty" hidden>No projects in this category yet.</p>
   </div>
+  <section class="video-gallery-section" id="videoArchiveSection" aria-labelledby="videoArchiveHeading">
+    <div class="video-gallery-heading"><div><span class="video-gallery-kicker">SINADA · MOTION WORK</span><h2 id="videoArchiveHeading">Video Archive</h2><p>Motion work from across the portfolio. Videos linked to a brand appear here and inside that brand’s image showcase.</p></div><a class="video-gallery-jump" href="#grid">Back to projects ↑</a></div>
+    <div class="global-video-frame"><div class="video-archive global-video-archive" id="globalVideoArchive"><div class="video-project-label" id="globalVideoProject">SINADA DESIGN · MOTION ARCHIVE</div><div class="video-stage"><div class="video-shelf" id="globalVideoShelf"></div></div><div class="video-caption"><span class="archive-count" id="globalVideoNumber"></span><h3 id="globalVideoName">No videos yet</h3><p id="globalVideoHint">Upload a video from a project in Admin; it will show up here too.</p><div class="video-actions"><button class="video-step" id="globalVaPrev" type="button" aria-label="Previous video">←</button><button class="video-watch" id="globalVaPlay" type="button" disabled>Watch video ↗</button><button class="video-step" id="globalVaNext" type="button" aria-label="Next video">→</button></div></div><div class="video-timeline" id="globalVideoTimeline"></div><div class="global-video-empty" id="globalVideoEmpty">The archive is ready. Add videos from any brand in the Admin panel.</div></div></div>
+  </section>
 </section>
 
 <section class="view" id="about">
@@ -523,6 +553,7 @@ body.intro-on .stage-in,body.intro-on .cube i{animation-play-state:paused}
 </section>
 </main>
 <footer><a class="logo" href="#" data-go="work" aria-label="SINADA Design"><img class="lg" src="logo.png" alt="" width="72" height="72"><span class="t">SINADA</span><span class="s">Design</span></a><span>© 2026 SINADA Design — سنادة</span></footer>
+<div class="video-detail global-video-detail" id="globalVideoDetail" hidden><button class="video-detail-close" id="globalVideoDetailClose" type="button">Close video ✕</button><div class="video-detail-grid"><video id="globalDetailVideo" controls playsinline preload="none"></video><div class="video-detail-copy"><div class="vd-kicker">SINADA VIDEO ARCHIVE</div><h2 id="globalVideoDetailTitle"></h2><div class="vd-file" id="globalVideoDetailBrand"></div><p id="globalVideoDetailDescription"></p><div class="vd-brand">SINADA Design · سنادة</div></div></div></div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Project showcase">
   <button class="back" id="back">← Back to All Projects</button>
@@ -570,6 +601,14 @@ function svg(p,k,i){p={...p,n:esc(p.n),ar:esc(p.ar||"")};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // views
 function go(v){$$(".view").forEach(e=>e.classList.toggle("act",e.id==v));$$(".tab").forEach(t=>t.classList.toggle("act",t.dataset.go==v));scrollTo(0,0);if(v=="work")setTimeout(()=>{movePill();if(items.length){measure();place()}},50)}
+function allBrandVideos(){return DATA.projects.flatMap((p,pi)=>(p.videos||[]).map((v,vi)=>({video:v,project:p,projectIndex:pi,videoIndex:vi})))}
+let globalVideoIndex=0,globalDragStart=null,globalDragMoved=false;
+function renderGlobalVideoShelf(){const list=allBrandVideos(),shelf=$("#globalVideoShelf"),timeline=$("#globalVideoTimeline"),archive=$("#globalVideoArchive");if(!shelf||!timeline)return;shelf.replaceChildren();timeline.replaceChildren();const n=list.length;archive.classList.toggle("has-videos",n>0);$("#globalVideoEmpty").hidden=n>0;$("#globalVaPlay").disabled=!n;if(!n){globalVideoIndex=0;$("#globalVideoNumber").textContent="";$("#globalVideoName").textContent="Video Archive";$("#globalVideoHint").textContent="Upload a video from a project in Admin; it will show up here too.";return}globalVideoIndex=((globalVideoIndex%n)+n)%n;const width=Math.min(300,Math.max(170,innerWidth*.22)),step=width*.68;list.forEach((item,i)=>{const v=item.video,p=item.project,rel=i-globalVideoIndex,dist=Math.abs(rel),card=document.createElement("button");card.type="button";card.className="video-tape global-video-tape"+(i===globalVideoIndex?" active":"");card.dataset.videoIndex=i;const scale=1/(1+dist*.18),x=rel*step,y=dist*12,z=-dist*78,ry=rel===0?0:(rel>0?-34:34);card.style.transform="translate3d(calc(-50% + "+x+"px),calc(-50% + "+y+"px),"+z+"px) rotateY("+ry+"deg) scale("+scale+")";card.style.zIndex=String(100-dist);card.style.opacity=String(Math.max(.38,1-dist*.13));card.style.filter="brightness("+Math.max(.45,1-dist*.17)+")";if(dist>6)card.style.visibility="hidden";const poster=document.createElement("img");poster.alt="";poster.draggable=false;poster.src=v.poster||p.cover||"logo.png";const badge=document.createElement("span");badge.className="video-tape-vhs";badge.textContent="SINADA · VIDEO";const label=document.createElement("span");label.className="video-tape-spine";const small=document.createElement("small");small.textContent="BRAND ARCHIVE / "+String(i+1).padStart(2,"0");const strong=document.createElement("strong");strong.textContent=v.name||"Untitled video";const em=document.createElement("em");em.textContent=p.n+(p.ar?" · "+p.ar:"");label.append(small,strong,em);card.append(poster,badge,label);card.addEventListener("click",()=>{if(globalDragMoved)return;if(i===globalVideoIndex)openGlobalVideoDetail(i);else{globalVideoIndex=i;renderGlobalVideoShelf()}});shelf.appendChild(card);const mark=document.createElement("button");mark.type="button";mark.className="video-mark"+(i===globalVideoIndex?" active":"");mark.textContent=String(i+1).padStart(2,"0");mark.setAttribute("aria-label","Show video "+(i+1));mark.addEventListener("click",()=>{globalVideoIndex=i;renderGlobalVideoShelf()});timeline.appendChild(mark)});const active=list[globalVideoIndex];$("#globalVideoNumber").textContent="VIDEO "+String(globalVideoIndex+1).padStart(2,"0")+" / "+String(n).padStart(2,"0");$("#globalVideoName").textContent=active.video.name||"Untitled video";$("#globalVideoHint").textContent=(active.video.year?active.video.year+" · ":"")+(active.video.category||"Motion work");$("#globalVideoProject").textContent="SINADA DESIGN · "+active.project.n.toUpperCase()}
+function stepGlobalVideo(d){const n=allBrandVideos().length;if(!n)return;globalVideoIndex=(globalVideoIndex+d+n)%n;renderGlobalVideoShelf()}
+function openGlobalVideoDetail(i){const item=allBrandVideos()[i];if(!item)return;globalVideoIndex=i;renderGlobalVideoShelf();const card=$("#globalVideoShelf").querySelector('[data-video-index="'+i+'"]'),r=card.getBoundingClientRect(),sheet=$("#globalVideoDetail"),player=$("#globalDetailVideo");$("#globalVideoDetailTitle").textContent=item.video.name||"Untitled video";$("#globalVideoDetailBrand").textContent=item.project.n+(item.project.ar?" · "+item.project.ar:"");$("#globalVideoDetailDescription").textContent=item.video.description||item.project.s||"A motion project by SINADA Design.";player.poster=item.video.poster||item.project.cover||"logo.png";player.src=item.video.src;sheet.hidden=false;const clip="inset("+r.top+"px "+(innerWidth-r.right)+"px "+(innerHeight-r.bottom)+"px "+r.left+"px round 8px)";sheet.style.clipPath=clip;const anim=sheet.animate([{clipPath:clip},{clipPath:"inset(0px 0px 0px 0px round 0px)"}],{duration:720,easing:"cubic-bezier(.76,0,.18,1)",fill:"forwards"});anim.onfinish=()=>{sheet.style.clipPath="inset(0)";anim.cancel()};player.play().catch(()=>{})}
+function closeGlobalVideoDetail(animate){const sheet=$("#globalVideoDetail"),player=$("#globalDetailVideo");if(sheet.hidden)return;player.pause();player.removeAttribute("src");player.removeAttribute("poster");player.load();const card=$("#globalVideoShelf").querySelector('[data-video-index="'+globalVideoIndex+'"]');if(animate&&card){const r=card.getBoundingClientRect(),clip="inset("+r.top+"px "+(innerWidth-r.right)+"px "+(innerHeight-r.bottom)+"px "+r.left+"px round 8px)",anim=sheet.animate([{clipPath:"inset(0px 0px 0px 0px round 0px)"},{clipPath:clip}],{duration:560,easing:"cubic-bezier(.76,0,.18,1)",fill:"forwards"});anim.onfinish=()=>{sheet.hidden=true;sheet.style.clipPath="";anim.cancel()}}else{sheet.hidden=true;sheet.style.clipPath=""}}
+$("#globalVaPrev").onclick=()=>stepGlobalVideo(-1);$("#globalVaNext").onclick=()=>stepGlobalVideo(1);$("#globalVaPlay").onclick=()=>openGlobalVideoDetail(globalVideoIndex);$("#globalVideoDetailClose").onclick=()=>closeGlobalVideoDetail(true);addEventListener("keydown",e=>{if(!$("#globalVideoDetail").hidden&&e.key==="Escape")closeGlobalVideoDetail(true)});
+$("#globalVideoArchive").addEventListener("wheel",e=>{e.preventDefault();if(Math.abs(e.deltaX)>Math.abs(e.deltaY))stepGlobalVideo(e.deltaX>0?1:-1);else stepGlobalVideo(e.deltaY>0?1:-1)},{passive:false});$("#globalVideoArchive").addEventListener("pointerdown",e=>{globalDragStart=e.clientX;globalDragMoved=false},{passive:true});$("#globalVideoArchive").addEventListener("pointermove",e=>{if(globalDragStart!==null&&Math.abs(e.clientX-globalDragStart)>8)globalDragMoved=true},{passive:true});$("#globalVideoArchive").addEventListener("pointerup",e=>{if(globalDragStart===null)return;const dx=e.clientX-globalDragStart;if(Math.abs(dx)>42)stepGlobalVideo(dx<0?1:-1);globalDragStart=null;if(globalDragMoved)setTimeout(()=>globalDragMoved=false,0)},{passive:true});addEventListener("resize",deb(renderGlobalVideoShelf,120));
 $$("[data-go]").forEach(e=>e.addEventListener("click",ev=>{ev.preventDefault();go(e.dataset.go)}));
 // filters + cards
 const fl=$("#filters"),pill=$("#pill");
@@ -629,6 +668,7 @@ addEventListener("keydown",e=>{if(open||lbOn||adm||ADMIN_ROUTE||document.body.cl
 new IntersectionObserver(es=>{srVis=es[0].isIntersecting;if(srVis)kickS()},{threshold:0}).observe(show);
 addEventListener("resize",deb(()=>{measure();place()},120));addEventListener("load",()=>{measure();place()});
 renderCards();
+renderGlobalVideoShelf();
 // cursor
 const FINE=matchMedia("(hover:hover) and (pointer:fine)").matches;
 const cur=$("#cur"),trail=$("#trail");
@@ -807,14 +847,14 @@ const MAX_VIDEO_FILE_BYTES=20*1024*1024,MAX_TOTAL_VIDEO_BYTES=55*1024*1024;funct
  im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
 function panel(){w=null;const L=DATA.projects;
  root.innerHTML=`<div class="adm"><div class="ah"><h2>Admin Panel</h2><div class="ab"><button class="btn p" id="aA">+ Add New Project</button><button class="btn" id="aS">Settings</button><button class="btn p" id="aE">Save &amp; Export index.html</button><button class="btn" id="aC">Close</button></div></div>
- <p class="note" style="margin-bottom:18px">${L.length} projects, about ${(JSON.stringify(DATA).length/1048576).toFixed(1)} MB of data. Changes stay in this browser until you export and replace index.html on GitHub.</p>
- <div id="pl">${L.map((p,i)=>`<div class="pr"><img src="${thumb(p,i)}" alt=""><div><b>${esc(p.n)}</b><small>${catName(p.c)}, ${(p.imgs||[]).length} gallery images</small></div><div class="ab"><button class="btn" data-a="up" data-i="${i}" aria-label="Move up">↑</button><button class="btn" data-a="dn" data-i="${i}" aria-label="Move down">↓</button><button class="btn" data-a="ed" data-i="${i}">Edit</button><button class="btn" data-a="rm" data-i="${i}">Delete</button></div></div>`).join("")||'<p class="note">No projects yet. Add your first one.</p>'}</div></div>`;
+ <p class="note" style="margin-bottom:18px">${L.length} projects, about ${(JSON.stringify(DATA).length/1048576).toFixed(1)} MB of data. To add a video, click Upload video on a project. After choosing clips, save the project, then click Save & Export index.html.</p>
+ <div id="pl">${L.map((p,i)=>`<div class="pr"><img src="${thumb(p,i)}" alt=""><div><b>${esc(p.n)}</b><small>${catName(p.c)}, ${(p.imgs||[]).length} gallery images</small></div><div class="ab"><button class="btn" data-a="up" data-i="${i}" aria-label="Move up">↑</button><button class="btn" data-a="dn" data-i="${i}" aria-label="Move down">↓</button><button class="btn p video-upload-button" data-a="vd" data-i="${i}">Upload video (${(p.videos||[]).length})</button><button class="btn" data-a="ed" data-i="${i}">Edit</button><button class="btn" data-a="rm" data-i="${i}">Delete</button></div></div>`).join("")||'<p class="note">No projects yet. Add your first one.</p>'}</div></div>`;
  $("#aA").onclick=()=>editor(null);$("#aS").onclick=settings;$("#aE").onclick=exportHtml;$("#aC").onclick=closeAdm;
  $("#pl").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i,a=b.dataset.a;
-  if(a=="ed")return editor(i);
+  if(a=="ed")return editor(i);if(a=="vd"){editor(i);requestAnimationFrame(()=>{const input=$("#eVid");if(input){input.scrollIntoView({behavior:"smooth",block:"center"});input.focus({preventScroll:true})}});return;}
   if(a=="rm"){if(!confirm('Delete "'+L[i].n+'"?'))return;L.splice(i,1)}
   else{const j=a=="up"?i-1:i+1;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]]}
-  persist();renderCards();panel()}}
+  persist();renderCards();renderGlobalVideoShelf();panel()}}
 function editor(i){const p=i==null?{n:"",ar:"",c:"brand",s:"",cover:"",imgs:[],col:"#D16002",bg:"#140a05"}:DATA.projects[i];w={...p,imgs:[...(p.imgs||[])],videos:[...(p.videos||[])]};
  root.innerHTML=`<div class="adm"><div class="ah"><h2>${i==null?"New project":"Edit project"}</h2></div><form class="fm" id="ef">
  <label>Title<input id="eN" required maxlength="60" value="${esc(w.n)}"></label>
@@ -822,8 +862,8 @@ function editor(i){const p=i==null?{n:"",ar:"",c:"brand",s:"",cover:"",imgs:[],c
  <label>Category<select id="eC">${CATS.slice(1).map(c=>`<option value="${c[0]}"${c[0]==w.c?" selected":""}>${c[1]}</option>`).join("")}</select></label>
  <label>Description<textarea id="eS" rows="4" maxlength="400">${esc(w.s)}</textarea></label>
  <label>Cover image<input id="eV" type="file" accept="image/*"></label><div class="gal" id="cp"></div>
- <label>Gallery images for the 3D ring (select several)<input id="eG" type="file" accept="image/*" multiple></label><div class="gal" id="gp"></div><label>Project videos — MP4 or WebM, up to 20 MB each<input id="eVid" type="file" accept="video/mp4,video/webm,.mp4,.webm" multiple></label><div class="gal video-editor" id="vp"></div>
- <p class="note video-editor-note" id="es">Images are optimized automatically. Videos stay in the exported site: 20 MB per clip and 55 MB total.</p>
+ <label>Gallery images for the 3D ring (select several)<input id="eG" type="file" accept="image/*" multiple></label><div class="gal" id="gp"></div><section class="video-upload-box" id="videoUpload"><h3>Video Archive</h3><p>Upload MP4 or WebM clips. Each clip can be up to 20 MB; all project videos together can use up to 55 MB.</p><label class="video-file-label">Choose video files<input id="eVid" type="file" accept="video/mp4,video/webm,.mp4,.webm" multiple></label><div class="gal video-editor" id="vp"></div><p class="note" id="es">After choosing clips, click Save project, then Save &amp; Export index.html.</p></section>
+ 
  <div class="ab"><button class="btn p">Save project</button><button type="button" class="btn" id="ex">Cancel</button></div></form></div>`;
  const draw=()=>{$("#cp").innerHTML=w.cover?'<div class="gt"><img src="'+w.cover+'" alt=""><div><span></span><button type="button" data-a="cv" aria-label="Remove cover">×</button></div></div>':"";
   $("#gp").innerHTML=w.imgs.map((s,k)=>'<div class="gt"><img src="'+s+'" alt=""><div><button type="button" data-a="l" data-k="'+k+'" aria-label="Move left">←</button><button type="button" data-a="x" data-k="'+k+'" aria-label="Remove">×</button><button type="button" data-a="r" data-k="'+k+'" aria-label="Move right">→</button></div></div>').join("");
@@ -837,7 +877,7 @@ function editor(i){const p=i==null?{n:"",ar:"",c:"brand",s:"",cover:"",imgs:[],c
  $("#vp").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.k,a=b.dataset.a;if(a==="vx")w.videos.splice(k,1);else{const j=a==="vl"?k-1:k+1;if(j<0||j>=w.videos.length)return;[w.videos[k],w.videos[j]]=[w.videos[j],w.videos[k]]}draw()};
  $("#ex").onclick=panel;
  $("#ef").onsubmit=e=>{e.preventDefault();w.n=$("#eN").value.trim();w.ar=$("#eA").value.trim();w.c=$("#eC").value;w.s=$("#eS").value.trim();
-  if(i==null)DATA.projects.push(w);else DATA.projects[i]=w;persist();renderCards();toast("Project saved");panel()}}
+  if(i==null)DATA.projects.push(w);else DATA.projects[i]=w;persist();renderCards();renderGlobalVideoShelf();toast("Project saved");panel()}}
 function settings(force){root.innerHTML=`<div class="adm"><div class="ah"><h2>${force?"Set a new password":"Settings"}</h2></div><form class="fm" id="sf">
  <label>New password (8 characters or more)<input id="sp" type="password" minlength="8" autocomplete="new-password"></label>
  <label>Repeat password<input id="sp2" type="password" minlength="8" autocomplete="new-password"></label>
